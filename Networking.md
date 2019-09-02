@@ -1,8 +1,8 @@
 # Terms to learn/know
-* Netmask
-* Default Gateway
+* [[Netmask]]
+* [[Default Gateway]]
 
 
 # Items to research
-* Netmask
-* Default Gateway
+* [[Netmask]]
+* [[Default Gateway]]
