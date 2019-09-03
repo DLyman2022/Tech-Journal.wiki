@@ -1,0 +1,2 @@
+A Netmask is a 32-bit "mask" that is used to divide an IP address into subnets and specify the networks available hosts. For example, /24 would indicate that there are 8 bits that can used for host addressing, with the available number of hosts being 2 to the 8th power (256), minus both the broadcast address (255), and the network address (0), which allows enough room for 254 hosts. In lab 1, we were able to use .2 for the gateway, but it could have easily been .1. 
+The most common was to look at /24 is (255.255.255.0). 
