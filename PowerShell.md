@@ -1,0 +1,1 @@
+An interactive Command-Line Interface (CLI), and automation engine that was designed by Microsoft to help design both system configuration and help automate administrative tasks-- it is very useful if you know how to use it. 
