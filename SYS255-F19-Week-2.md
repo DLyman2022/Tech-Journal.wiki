@@ -35,3 +35,7 @@ Disclaimer: Any reboot or installation will take a bit of time, so have some pat
 * If you neglected the step that involves changing the host name of your system, then please do so now using wks01 (e.g wks01-bill). In addition, change your 'member of' from WORKGROUP to whatever your domain is named. Once successful, you will be prompted to put in your administrator password (the one for AD01), 
 and you will be welcomed into your domain.
 
+If everything has gone well, you have successfully completed the lab and have made your mark! Congratulations! 
+
+Res
+
