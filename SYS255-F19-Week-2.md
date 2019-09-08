@@ -37,5 +37,18 @@ and you will be welcomed into your domain.
 
 If everything has gone well, you have successfully completed the lab and have made your mark! Congratulations! 
 
-Res
+* Reflection Portion/Terms and/or Steps that caused confusion
+
+1. I had never used Server Manager before, so it was a bit of a hectic start because my brain immediately turned itself off. When asked to change those configurations, I was not sure on how I was going to do it, but after quickly checking each option this was quickly resolved. It did take some time to get used to, and it most certainly took some time to initially configure. Without any prior experience, I was lost, but I found my way eventually and I was pleased with the end result-- I might be a beginner now but I should better off the next time around.
+
+2. Secondly, I was hesitant when setting everything up with the Active Directory Domain Services, because I was afraid of breaking something early in-- creating an obstacle that might be hard to overcome early on-- but after going with my gut, it all worked out in the end. After following the directions, however, it became apparent that we are encouraged to try to break what we have built up, because we can [potentially] fix it with ease. In addition, I have never heard of a forest, at least in computer terms, but I figured that if we are dealing with 'trees', a domain forest would only make sense. While unfamiliar at first, everything is starting to make a reasonable amount of sense as time went on and additional steps were performed.  
+
+3. Lastly, I have never used the DNS Manager, so everything about it was foggy to me, even with directions. This included everything from how to create a new host to making sure the reverse DNS was set correctly, but it definitely came around and I can understand why we use it, but not exactly 'how' and 'when' we should use it. The DNS Manager is pretty useful, and that we should definitely learn how to use it (as this Lab hoped to demonstrate), and the next time I use it, the fog should be lifted and it shouldn't seem as 'foreign' of a concept and idea.
+
+Items to research
+[[DNS]]
+[[Active Directory]]
+[[whoami]]
+[[hostname]]
+[[nslookup]]
 
