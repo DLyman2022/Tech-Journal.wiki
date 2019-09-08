@@ -1,0 +1,1 @@
+This command, which is used in either the Command Prompt or Power Shell console, among many other CLI-oriented console and programs, will help the user learn the name of the logged-on user. This is pretty useful if you are a standard user who is running on an elevated (Administrator) version of either Command-line Interface. 
