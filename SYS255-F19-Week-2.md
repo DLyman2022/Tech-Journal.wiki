@@ -49,6 +49,5 @@ Items to research
 * [[DNS]]
 * [[Active Directory]]
 * [[whoami]]
-* [[hostname]]
 * [[nslookup]]
 
