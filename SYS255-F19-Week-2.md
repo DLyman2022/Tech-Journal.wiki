@@ -46,9 +46,9 @@ If everything has gone well, you have successfully completed the lab and have ma
 3. Lastly, I have never used the DNS Manager, so everything about it was foggy to me, even with directions. This included everything from how to create a new host to making sure the reverse DNS was set correctly, but it definitely came around and I can understand why we use it, but not exactly 'how' and 'when' we should use it. The DNS Manager is pretty useful, and that we should definitely learn how to use it (as this Lab hoped to demonstrate), and the next time I use it, the fog should be lifted and it shouldn't seem as 'foreign' of a concept and idea.
 
 Items to research
-[[DNS]]
-[[Active Directory]]
-[[whoami]]
-[[hostname]]
-[[nslookup]]
+* [[DNS]]
+* [[Active Directory]]
+* [[whoami]]
+* [[hostname]]
+* [[nslookup]]
 
