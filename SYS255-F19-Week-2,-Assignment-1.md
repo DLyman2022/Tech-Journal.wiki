@@ -20,6 +20,12 @@
 * Ever wanted to create a filter to narrow your search using Wireshark? If your answer was yes, go to the "Apply a display filter" setting and put in whatever you'd like to use to filter out packets so you aren't looking through and endless sea. By using this filter, you have become the "Moses" of finding DNS Packets using a DNS filter-- be careful though, because the filter portion is case sensitive. If your answer was no, then what are you doing here? Shoo!
 
 ## DNS Record Types (Common Types and the somewhat Obsolete)
+* The information was provided by these sources:
+- https://ns1.com/resources/dns-types-records-servers-and-queries
+- https://en.wikipedia.org/wiki/List_of_DNS_record_types
+
+
+
 * Name Server (NS) Records: These are here to specify that something in a DNS Zone, perhaps "sampletext.org", is delegated to a specific Authoritative Name Server, while also providing the address of that name server.
 * Certificate Records (CERT Record): This record will store encryption certificates, verify the authenticity of the certificates that have either been sent or received by storing and providing that information.
 * Text Record (TXT Record): This specific record will usually carry machine-readable data, including sender policy framework, into the DNS in ‘small doses’. However, it also provides the ability to associate some random text with a host, and any other human readable information for servers, networks, data centers, or any other variant of information. 
