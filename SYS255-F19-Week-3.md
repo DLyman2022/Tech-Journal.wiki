@@ -9,4 +9,9 @@
 * Once the above information is set, go to the 'Set system hostname' and set it to 'dhcp01-[your-name]'. Once all of those configurations are set, however, type in _systemct1 restart network_ , ifconfig to make sure everything is all set, and then 'exit'.
 
 # Follow up
-* Once everything has been done above, you will add a user with privileges. To add a user, use the  command 'useradd somename', and then 'passwd somename' to set that users password. If you want to add them to that group to make them privileged, use the command 'usermod -aG wheel somename'. Considering everything was done correctly, you should be able to ping systems in and outside of the 10.0.5.0/24 network-- test this out by pinging google.com, ad01-yourname, and fw01-yourname. To keep it simple, use ping -c1 before entering those values above
+* Once everything has been done above, you will add a user with privileges. To add a user, use the  command 'useradd somename', and then 'passwd somename' to set that users password. If you want to add them to that group to make them privileged, use the command 'usermod -aG wheel somename'. Considering everything was done correctly, you should be able to ping systems in and outside of the 10.0.5.0/24 network-- test this out by pinging google.com, ad01-yourname, and fw01-yourname. To keep it simple, use ping -c1 before entering those values above.
+
+* An additional thing to consider is how to add a user (A, AAAA) and a PTR record. We have done this before... and to recap how it was done, we are going to do a quick 'step by step'. 
+* Instead of fw01, place dhcp01 in front of your name so it is not mixed up.
+* Make sure you put in the associated IP address (10.0.5.3)
+* Make sure the 'Create associated (PTR) record' is 
