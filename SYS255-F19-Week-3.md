@@ -1,7 +1,7 @@
 * 9/16/2019 Lab 3, (Quick rundown for understanding): In this lab, we configured an operating system called CentOS, which is both open-source and already pre-built specifically for this lab. While it might have already been pre-built, we will have to configure it to make it both useful and manageable. 
 
 ## Prerequisite(s)
-* Make sure you set your network/local adapter to the LAN under your name. (SYS255-B-LAN-matthew.stafford, etc) Also, make sure you are using dhcp01 when doing tihs
+* Make sure you set your network/local adapter to the LAN under your name. (SYS255-B-LAN-matthew.stafford, etc) Also, make sure you are using dhcp01 when doing this to avoid any problems. 
 
 # How to set a Static IP using CentOS
 * When using the dhcp01 system, our IP Address and Netmask will be 10.0.5.3 and /24 respectively (10.0.5.3/24), with a similar gateway (10.0.5.2), similar DNS (10.0.5.5), a search domain of [your name].local, and a host name of dhcp01-[your-name].
