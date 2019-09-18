@@ -9,4 +9,4 @@ This is the Linux-equivalent of 'ipconfig'. This will show you your IP address, 
            RX bytes:1761467179 (1679.7 Mb)  TX bytes:2870928587 (2737.9 Mb)
            Interrupt:28
 
-(Example taken from [here](https://en.wikipedia.org/wiki/Ifconfig).
+(Example taken from [here](https://en.wikipedia.org/wiki/Ifconfig).)
