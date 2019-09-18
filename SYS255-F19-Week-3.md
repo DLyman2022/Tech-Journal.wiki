@@ -23,3 +23,8 @@
 * If you would like further verification, run typical commands like 'hostname' or 'whoami' to make sure that you've logged in correctly.
 
 * Everything after what we have above is purely experimental, and more of a 'learning experience' for commands and how to work around things. 
+
+Items to Research 
+* [[ifconfig]]
+* [[Remote Access]]
+* [[Linux]]
