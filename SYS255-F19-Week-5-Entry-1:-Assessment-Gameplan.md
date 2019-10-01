@@ -144,6 +144,18 @@ ssh - This command allows you to access the shell, and you will be able to use m
 * If you want to make sure only certain people can access the files, either to read, write, or execute, use echo to test writability and cat to test readability-- check it amongst users and make sure you have not enabled root for this to work.
 
 
+# Other stuff (DHCP)
+
+* Commands to remember:
+firewall-cmd --list-all, firewall-cmd --add-service=service --permanent (once done here, use firewall-cmd --reload, and then the --list-all command to check the services.)
+systemctl enable dhcpd
+sudo - raises our privileges because /var/log/messages is owned by the root user.
+cat - writes the file /var/log/messages to the screen
+| - sends the output of the previous command to the next command
+grep wks01-yourname - filters input for the string wks01-yourname.
+
+
+
 
 
 
