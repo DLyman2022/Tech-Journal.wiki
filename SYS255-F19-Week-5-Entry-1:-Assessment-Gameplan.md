@@ -4,7 +4,7 @@
 * DHCP Server
 * Join a workstation to the domain and network through DHCP
  
-* To (probably) tired Individual: Expect different IP fields.
+# To (probably) tired Individual: Expect different IP fields.
 
 * Disclaimer: This is pretty much going to be a text wall of my SYS255-F19 journal entries (More of the Lab aspect than anything else... not all assignments will be included, but some of the entries may come in handy...) Is this the most efficient way to handle things? Not really. Is it how I've used it up to the point? Yes. I will exempt unnecessary information (reflections, terms to research, et cetera), but I plan to use most of what I have entered in thus far. 
 
