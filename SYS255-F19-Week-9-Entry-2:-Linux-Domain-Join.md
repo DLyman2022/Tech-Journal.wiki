@@ -1,0 +1,8 @@
+* Apache Lab, 10/27/2019: This is the back-half of the aforementioned Apache Lab in Week 9, Entry 1. 
+* DISCLAIMER: This will be increasingly short in accordance with the previous entry, but still chock full of information that may or may not be useful to you. 
+
+## Linux Domain Join
+* Wait a second-- we aren't joining domains the old fashioned way?! We aren't doing this the way we did it in Linux or Windows?! ARE YOU CRAZY?
+* So how do we do it? Simple...ish. First, run the command **sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd**. Before you join the 'realm', you want to make sure the timezones are consistent-- if you don't, there may be some problems. After you assure that everything is working fine, we will do **realm join --user=domain-admin-username@whatever_your_domain_name_is.local whatever_your_domain_name_is.local realm list**. Type in realm list again just to be sure once you have already run the command.  
+* To make sure that you log in as a domain user to use PuTTy or PowerShell to verify that everything has been done correctly for the web01-yourname system. If you already have alice in your system, log in as 'alice@yourname.local', which will make your name alice@yourname.local@web01-yourname as a result. Run id to make sure the correct ID #'s are in place, whoami to verify the user (you) and pwd to check the directory you are in, which should be /home/alice@yourname.local.
+* Lastly, in the Active Directory Users and Computers (back on your ad02 system), check the Computers section, where you should see FS01, WEB01 and WKS02 as now being in your domain. If WEB01 is there, you did everything right... but if the opposite is true, please see where you went wrong and troubleshoot. 
