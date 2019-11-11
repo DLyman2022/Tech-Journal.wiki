@@ -1,5 +1,8 @@
 * Step 1: Refer to [this](https://github.com/DLyman2022/Tech-Journal/wiki/SYS255-F19-Week-5-Entry-1:-Assessment-Gameplan) for similar tactics used for reconfiguring our entire system.
 
+Refer to this for any additional steps:
+[https://www.liquidweb.com/kb/how-to-install-wordpress-on-centos-7/](https://www.liquidweb.com/kb/how-to-install-wordpress-on-centos-7/)
+
 ### Goals for this Assessment
 1. Create a sudo user
 2. Be able to secure SSH
@@ -11,4 +14,47 @@
 8. Demonstrate a working blog.
 
 ### So... what now?
-* First, let's consider 
+* First, let's consider a couple of things we need to install first...
+1) Make sure that you install the MariaDB Server (Easy command to use: **yum install mariadb-server**)
+2) Make sure you use systemctl to enable and start mariadb (Commands to use: systemctl enable mariadb, systemctl start mariadb)
+3) mysql_secure_installation is something you can do.
+4) If the mysql command doesn't work, use mysql -u root -p
+5) While using mysql, enter in the following:
+* CREATE DATABASE wordpress;
+* CREATE USER adminuser@localhost IDENTIFIED BY 'password';
+* GRANT ALL PRVILEGES ON [whatever your database is called].* TO [whatever your admin user is called]@localhost IDENTIFIED BY '[whatever you set the password to be]'; ( Please remember all of these-- they will be vital later...)
+* Lastly, FLUSH PRIVILEGES; to issue the changes
+After this, you can exit MYSQL by entering in: exit
+
+### Installing WordPress
+* First, cd ~ to go to the home directory
+* wget http://wordpress.org/latest.tar.gz
+* IF you don't have wget on your system, use **yum install wget**
+* Unzip the file using **tar -xzvf latest.tar.gz**
+* To move that file to the public_html (aka, /var/www/html/), use sudo rsync -avP ~/wordpress/ /var/www/html/
+* Just so wordpress has the ability to upload files, we should create the uploads directory-- so we can use **mkdir /var/www/html/wp-content/uploads
+* Afterwords, we should use **sudo chown -R apache:apache /var/www/html/* 
+
+## Configuring WordPress 
+* First, go to where the wp-config.php is installed, and where WordPress is installed-- by using cd /var/www/html
+* Copy the file by entering in: **cp wp-config-sample.php wp-config.php**
+* To make necessary changes, use a text editor of your choice (vim, or in my case, nano): nano wp-config.php
+
+## IF PHP ISN'T UP TO DATE
+* Check PHP version using: php --version
+* wget -q http://rpms.remirepo.net/enterpreise/remi-release-7.rpm
+* wget -q https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+* To install either file, once they have been 'got':
+* yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+* yum install http://rpms.remirepo.net/enterpreise/remi-release-7.rpm
+
+Additional steps:
+# rpm -i remi-release-7.rpm epel-release-latest-7.noarch.rpm
+FOR PHP 7.0 EXECUTE:
+# yum-config-manager --enable remi-php70
+FOR PHP 7.1 EXECUTE:
+# yum-config-manager --enable remi-php71
+FOR PHP 7.2 EXECUTE:
+# yum-config-manager --enable remi-php72
+
+# yum install php
