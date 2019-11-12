@@ -58,3 +58,22 @@ FOR PHP 7.2 EXECUTE:
 # yum-config-manager --enable remi-php72
 
 # yum install php
+
+# Additional Steps for Apache Installation, Firewall-cmd Config 
+* Set IP address to whatever we are meant to
+* Default gateway should be 10.0.5.2 (Firewall address)
+* DNS should be 10.0.5.6
+* Domain should be yourname.local (gary.local, as an example)
+* If using nmtui, type that in and go to 'Edit Connection'
+* If nmtui isn't working too well, use the config file method-- in which you can use the text editor of your choice. 
+* To do this, enter something such as nano /etc/sysconfig/network-scripts/ifcfg-ens192... the interface name may differ depending on your system. 
+* Make sure you set BOOTPROTO=none, if already set to BOOTPROTO=dhcp, and enter any pertinent information
+* The command systemctl restart network should apply these settings.
+* Install httpd package by doing yum install httpd-- do this as root, or you could have trouble. 
+
+# Firewall-cmd Config
+* Checking what is there ==> firewall-cmd --list-all (Should be done as root)
+* Adding ports (80, 443) ==> firewall-cmd --add-port=80/tcp --permanent, firewall-cmd --add-port=443/tcp --permanent
+* Adding services (http, https) ==> firewall-cmd --add-service=http --permanent, firewall-cmd --add-service=https --permanent.
+* In my case, I did both (just to be safe). After you have added these, do firewall-cmd --reload to reload the firewall, and then firewall-cmd --list-all to make sure the changes have been applied. 
+* ALSO: systemctl enable httpd, and systemctl start httpd ==> 1) Enables as boot, 2) Started. You may also choose to do systemctl status httpd to make sure everything is working and that there are no errors.
