@@ -3,6 +3,14 @@
 Refer to this for any additional steps:
 [https://www.liquidweb.com/kb/how-to-install-wordpress-on-centos-7/](https://www.liquidweb.com/kb/how-to-install-wordpress-on-centos-7/)
 
+## Section for Commands
+* Add a user (adduser (name))
+- Set password ==> passwd name
+* Create sudo user ==> usermod -aG wheel (name)
+* Secure SSH by going to /etc/ssh/sshd_config using the text editor of your choice, and then prevent root logins, where you will change PermitRootLogin yes to PermitRootLogin no
+* Follow that up with a service sshd restart-- use the su - name command from this point forward. If service doesn't work, use systemctl sshd restart. 
+
+
 ### Goals for this Assessment
 1. Create a sudo user
 2. Be able to secure SSH
@@ -85,3 +93,15 @@ FOR PHP 7.2 EXECUTE:
 * Run the commands ** id, pwd, whoami ** to check everything, and back in the Active Directory system, check Active Directory Users and Computers, and travel to the Computers Section, where you should see FS01 and WKS02-- and alternatively blog01 once it has been entered.
 
 ## Windows DHCP Server Configuration
+* If this is absolutely necessary for the assessment-- this is just a fallback just in case.
+
+* Use PowerShell on the FS01 system, use Install-WindowsFeature DHCP -IncludeManagementTools (Check on ad system if you aren't sure), and follow it up with Add-DhcpServerv4Scope -Name "Internal", which will prompt you with three fields-- -StartRange, -EndRange, 10.0.5.100 and 10.0.5.150 respectively, and the final field will be -SubnetMask [DottedMask], which we will set to 255.255.255.0 (/24)
+
+* Next, we want to set the network settings for DHCP using Set-DHCPServerv4OptionValue -DNSServer [dnsIP=10.0.5.6] -DNSDomain [yourname.local] -Router 10.0.5.2. An example of what a completed command of this caliber would look like: Set-DHCPServerv4OptionValue -DNSServer 10.0.5.6 -DNSDomain jimmy.local -Router 10.0.5.2
+* Lastly, we want to use #Get-DHCPServerv4lease -ScopeID IP (should be 10.0.5.150 for WKS02) to view existing (current) leases, and Get-DHCPServerV4Scope to see the Scope ID.
+Considering everything was done correctly, there should be no issue.
+*Make sure you can check the lease on wks-assessment from the AD system through the DHCP Manager tool-- you may or may not have to add it manually by getting a couple of roles and services. If DHCP Manager isn't showing up, you should add the following: Remote Server Administration Tools (IF not already done), and then the DHCP Server Tools portion from Role Administration Tools.
+
+* After it downloads, make sure you have the correct credentials to finish the configuration processes, and then when you look at either Tools -> DHCP or DHCP, FS01-[yourname] --> Right-click, and then DHCP Manager. If you are able to do this, everything has been installed correctly. Additionally, if you can see the lease for wks-assessment, you should be all set.
+
+
