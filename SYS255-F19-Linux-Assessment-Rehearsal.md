@@ -77,3 +77,11 @@ FOR PHP 7.2 EXECUTE:
 * Adding services (http, https) ==> firewall-cmd --add-service=http --permanent, firewall-cmd --add-service=https --permanent.
 * In my case, I did both (just to be safe). After you have added these, do firewall-cmd --reload to reload the firewall, and then firewall-cmd --list-all to make sure the changes have been applied. 
 * ALSO: systemctl enable httpd, and systemctl start httpd ==> 1) Enables as boot, 2) Started. You may also choose to do systemctl status httpd to make sure everything is working and that there are no errors.
+
+## Linux Domain Join 
+* The command to use is sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd. After this, make sure the timezones are consistent-- problems could arise if you don't. 
+* After this, do realm join --user=whatever_your_domain_admin_username_is@whatever_domain_name_is.local whatever_domain_name_is.local realm list. If you want to be sure, type in realm list just to be sure. 
+* Use an external user (perhaps alice, or bob-- whatever you have made), to verify this through PuTTy or PowerShell. Login as alice@domain-name.local, which will then become alice@domain-name@web01-yourname. 
+* Run the commands ** id, pwd, whoami ** to check everything, and back in the Active Directory system, check Active Directory Users and Computers, and travel to the Computers Section, where you should see FS01 and WKS02-- and alternatively blog01 once it has been entered.
+
+## Windows DHCP Server Configuration
