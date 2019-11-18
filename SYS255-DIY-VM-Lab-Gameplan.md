@@ -13,3 +13,7 @@
 # Deja Vu?
 * For our ad03 system (Server 2016/19), you might want to add some RAM to make the server happy, and when it comes time, we will make sure that we accomplish these goals. Firstly, set the hostname of your system to ad03-yourname, and then follow this up with an IP address of 10.0.6.6, with a netmask of 255.255.255.0 (/24), and then our DNS and gateway of 10.0.6.2 (our firewall).
 * Once this is completed, install the ADDS role, and add a Domain/new forest name that would become the 'yourname.local' domain, such as gary.local. Create a set of two users, too-- a named domain user (i.e, frank) and a domain admin user (i.e, frank.frankerson-adm) and add them to the domain users group. Go to your DNS and make sure you add records for the hosts that currently exists--A and PTR records, including the R.L.Z for all 10.0.6.X addresses. For the A and PTR records, add them for: opensense-yourname, your dhcp03-yourname, and ad03-yourname (this will require just the PTR record). 
+
+# The DHCP03 system
+* Default username/password will be root/Ch@mpl@1n!18, however if the password fails use Ch@mpl@1n!19.
+* Hostname = dhcp03-yourname, IP ==> 10.0.6.66, Netmask ==> 255.255.255.0 (/24), gateway ==> 10.0.6.2, DNS ==> 10.0.6.6 (AD03 system), search domain ==> yourname.local, create a sudo user called yourname (adduser name, passwd name, usermod -aG wheel name). The DHCP Pool should be set 200 to 225.
