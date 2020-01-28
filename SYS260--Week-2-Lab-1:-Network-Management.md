@@ -17,4 +17,15 @@
 * After the installation of PuTTY is complete, start the service, and type in 'nmon01-yourname', and then save it for later access. You will then ssh into the client (once you hit enter), and type in your password for that host. Once you're in, denoted by yourname@nmon01-yourname, type the command **sudo yum install net-snmp-utils**. You will then be able to complete the first deliverable by typing in 'snmpwalk -Os -c SYS265 -v2c fw01-yourname system'. You may find it wise to use nslookup for the address 10.0.5.2 to make sure of the name before running the command so that there aren't any problems. 
 
 ## Installing SNMPD (an SNMP Server) on web01
-* You will also remotely manage web01 from here, just as you have done with nmon01. You can run multiple PuTTY sessions, so at this point, you'd type in web01, just as you did with nmon01, and you would type in the command **sudo yum install net-snmp-utils net-snmp**
+* You will also remotely manage web01 from here, just as you have done with nmon01. You can run multiple PuTTY sessions, so at this point, you'd type in web01, just as you did with nmon01, and you would type in the command **sudo yum install net-snmp-utils net-snmp**. Make sure you do this on web01-- I made the mistake of doing this on nmon01 and it was a long 15 minutes trying to figure out, 'Huh!? Why doesn't this work?!' before realizing it was on the wrong system. 
+* You will want to edit the config file, but you will want to do **cp /etc/snmp/snmpd.conf /etc/snmp/snmpd2.conf** to copy the file, and then the original file can be altered in such a way that we can create an empty, blank template.
+* We are going to use the text editor of our choice, and go to /etc/snmp/snmpd.conf, and type in the following: ( Each of these (- or a bullet point) will act as a new line )
+- com2sec myNetwork 10.0.5.0/24 SYS265
+- group myROGroup v2c myNetwork
+- view all included .1 80
+- access myROGroup "" any noauth exact all none none
+
+* Once these have done, make sure you do systemctl start snmpd and systemctl enable snmpd. Run systemctl status snmpd to make sure there are no errors, and follow it up with firewall-cmd --add-port=161/upd --permanent OR firewall-cmd --add-service=snmp --permanent, and then a firewall-cmd --reload to reload the firewall. 
+* Once completed, you should be able to do nslookup 10.0.5.200, and then the snmpwalk command. The command for web01 will look like this: **snmpwalk -Os -c SYS265 -v2c web01-yourname system**
+
+** Installing the SNMP Service on AD01, SNMP Tools on MGMT01
