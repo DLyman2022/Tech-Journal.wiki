@@ -28,4 +28,18 @@
 * Once these have done, make sure you do systemctl start snmpd and systemctl enable snmpd. Run systemctl status snmpd to make sure there are no errors, and follow it up with firewall-cmd --add-port=161/upd --permanent OR firewall-cmd --add-service=snmp --permanent, and then a firewall-cmd --reload to reload the firewall. 
 * Once completed, you should be able to do nslookup 10.0.5.200, and then the snmpwalk command. The command for web01 will look like this: **snmpwalk -Os -c SYS265 -v2c web01-yourname system**
 
-** Installing the SNMP Service on AD01, SNMP Tools on MGMT01
+## Installing the SNMP Service on AD01, SNMP Tools on MGMT01
+* For AD01, you would do the following: Manage --> Add Roles and Features --> Server Selection --> ad01-damion.damion.local --> Features --> SNMP Service --> Install, and then you would allow it to take its course. 
+* For MGMT01, you would do the following: Manage --> Add Roles and Features --> Server Selection --> mgmt01-damion.damion.local --> Features --> Remote Server Administration Tools --> Feature Administration Tools --> SNMP Tools --> Install, and just let it install. 
+
+## Enabling Remote Management on AD01
+* First thing's first-- go to the Server Dashboard, select AD01 and then 'Computer Management'. Notice that it won't work the first time through, but by going to powershell (as an administrator-- or atleast adm account), enter in EnterPSSession ad01-yourname.yourname.local, and then type in Set-NetFirewallRule -DisplayGroup "Remote Event Log Management". Going to the session a second time should fix the problem. 
+* Once operational, you will go the Services and Applications tab --> Services, and right-click it to access all the juicy secrets by going to 'Properties'. From there, you are going to add SYS265 in the community names section (if not already present), and Accept SNMP Packets from these hosts-- but you will remove localhost and replace it with nmon01-yourname. Apply these settings and hit ok afterwards. You will be able to restart the SNMP Service afterwards, and you will be able to run that snmpwalk command for the ad01 system. Using that same command-- add ad01-yourname before system but after -v2c. 
+
+## Capturing snmp packets between nmon01 and web01
+** On Web01, run sudo tcpdump -i ens192 port 161 -c10 -AAA to start capturing anything coming from nmon01 (limited to 10 packets). On nmon01, run that previous query on web01, and web01 will begin to fill up with the 10 packets. Once this is done, you are all set to go!
+
+# Stuff to Learn More About
+* [[SNMP]]
+* [[tcpdump]]
+* [[snmpwalk]]
