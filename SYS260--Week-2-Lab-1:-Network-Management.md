@@ -1,1 +1,9 @@
-*
+* 1/27/2020 - Lab01 - Network Management: Quick rundown for understanding: The purpose of this lab is to configure SNMP (Simple Network Monitoring Protocols) services on our fw01, web01, and ad01 systems. In addition, our network monitoring system that we are going to set up is called nmon01, and it will be used to query our systems for any SNMP properties. 
+
+## The Prerequisites: Piece of Cake
+* This lab assumes that you have already networked web01-- but if you haven't, use an IP of 10.0.5.200, a hostname of web01-yourname, a sudo user called 'yourname', a gateway of 10.0.5.2 and a DNS of 10.0.5.5. Also, if there is a requirement for a domain/search domain, add yourname.local. To add a user on a non-windows machine, use the ***useradd*** command, and to add a sudo user, use ***usermod -aG wheel username***.  
+* Also, make sure you have DNS Entries for ad01, web01, fw01, and any of your other systems. 
+
+## So, Your FW01's SNMP Service Needs To Be Configured? What?
+* How would someone do this, you might ask? It's actually easier than it sounds. Remember that FW01 gui you used during the last lab? It's going to be re-introduced, but instead of working on anything regarding the firewall, go to the 'services' tab. When doing that, there should be some text representing SNMP. When you click it, you will be brought to the SNMP configuration page. 
+* From there, enable the SNMP Daemon, change the System Location to wherever the system is located (For me, that would be Joyce), and change the System Contact to your name. You will want to pay special attention to the Read Community String-- it's going to act like a password-- and as passwords go, you don't want to forget them, or your life will be an utter mess down the road. Also, before saving and exiting the configuration page, bind your LAN interface. 
