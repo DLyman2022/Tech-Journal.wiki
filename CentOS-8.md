@@ -1,1 +1,1 @@
-* CentOS itself is a linux distribution 
+* CentOS itself is a linux distribution of operating systems, and you can deploy numerous things using the service. CentOS 7 is one of the more widely accepted versions (and perhaps more used versions), but CentOS 8 is the newer version of the CentOS software, with a plethora of information surrounding the who-what-where and whys of the version itself. The entire lab was dedicated to it, but there's more than meets the eye if you go [here](https://wiki.centos.org/Manuals/ReleaseNotes/CentOS8.1905)
