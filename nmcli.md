@@ -1,0 +1,2 @@
+* To put it simply, nmcli is the opposite of nmtui-- where nmtui was a user interface, nmcli is a command-line interface. It is **the** tool to control any Network Manager settings and getting that status. It isn't meant to replace anything, but it finds its own primary usage on servers or any 'headless' machines (no monitor, keyboard, mouse). If you're a user who enjoys command line, however, it is absolutely acceptable to use it. 
+* Syntax for command: nmcli <options> object <command | help>, or in the ways shown in the CentOS Lab02 post
