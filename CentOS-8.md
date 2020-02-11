@@ -1,0 +1,1 @@
+* CentOS itself is a linux distribution 
