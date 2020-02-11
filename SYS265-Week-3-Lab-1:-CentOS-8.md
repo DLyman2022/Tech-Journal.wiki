@@ -28,4 +28,7 @@
 * Now, lastly, to add the web01 system to the same dashboard-- the immediate hope is that you typed in everything that I mentioned on web01. If not, please do so. To add the server to the list, you will want to be on test-yourname, go the Servers tab (in the dashboard tab), and click that blue plus sign. From there, just enter the address for web01, and the color you wish web01 to be represented by, and you should be all set! 
 
 ## The additional stuff:  
- 
+ * Stuff to learn more about: 
+* [[nmcli]]
+* [[Cockpit]]
+* [[CentOS 8]]
