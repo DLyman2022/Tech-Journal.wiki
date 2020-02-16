@@ -13,4 +13,9 @@
 * If you mess up during the entire encounter-- no worries. Run the command ***sudo netplan --debug apply***. That way, if something wasn't configured correctly, it will debug the file and tell you if something went wrong. If it mentions something isn't right, you will have to configure it until the wrongs have been righted. However, if it returns no issues, let the command run until it shows that it is done, and run ip addr to make sure the IP has been set.
 
 ## Updating Hostname & Hosts file
-* So
+* Updating the hostname is relatively simple: run the command 'hostnamectl set-hostname hostname-you-want'-- you can alternatively also run 'sudo hostnamectl set-hostname <hostname>'. There are a couple more steps before the process is complete. 
+* Firstly, go to the /etc/hosts file, and change the old hostname to the new one, but do not remove the 127.0.0.1/127.0.1.1. You will want to do (on a new line) ==> 10.0.5.12 <hostname>. Afterwards, go to the /etc/cloud/cloud.cfg file, and if preserve_hostname: is set to false, change it to true. If everything went correctly in both files, use the hostnamectl file to verify this. If you don't see the hostname you put in-- troubleshoot, but if you do, congratulations!
+
+## Last of the Prerequisities
+* Great! You have networked everything, and you now have A and PTR records added to your DNS on mgmt01. However, the end isn't here yet-- two more steps must be taken before the procedures in this lab can take place. Firstly, we still need to add the user correctly and disable remote SSH. 
+* To add the user, as we did mention early in, useradd is a lower-level utility on Ubuntu than it was on CentOS. While yes, it still adds the user on the system, it doesn't create a home directory (/home/yourname) and this is a problem later on.
