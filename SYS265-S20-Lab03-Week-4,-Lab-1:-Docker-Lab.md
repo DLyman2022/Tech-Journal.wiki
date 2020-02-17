@@ -27,7 +27,56 @@
 * This portion of the lab is very straight forward: use PuTTY or PowerShell SSH from the mgmt01 server, and connect through the hostname. You will be prompted with a login prompt, and if you choose root and enter the password for root, you will be denied. However, if you login as the named user you created, you will be able to sudo -i into root. 
 
 # Installing Docker 
+* Note: These instructions are for Ubuntu 18.04-- If you are running CentOS 7, you may go [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-centos-7).
 * In this portion, we will focus solely on installing Docker on our system. There are numerous steps that must be followed for this to happen but in the long run, everything should work out. 
 * Firstly, you will want to run **sudo apt update**, and then **sudo apt install apt-transport-https ca-certificates curl software-properties-common** to install the prerequisite packages that allow apt to use packages over the HTTPS protocol. 
 * Following this, we must run a command to add the GPG key for the official Docker repository to our system. The command in question is **curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -**
+* To add the Docker repository to APT sources: **sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"** and then **sudo apt update** once the repository has been installed. 
+* To ensure that you will be installing from the Docker repo rather than the default Ubuntu one, run **apt-cache policy docker-ce**, and you should get an output for docker-ce, which at this point shouldn't be installed, but at least the candidate for installation (Ubuntu 18.04(bionic)) should be present. Now, to officially install Docker, you will want to run the command **sudo apt install docker-ce**, and **sudo systemctl status docker** to ensure it is running. If it's inactive, run the command **sudo systemctl enable docker** and **sudo systemctl start docker** to (1) Enable the Docker process to start on boot, and (2) start Docker (if it isn't already running). At this point, docker should be mostly operational. 
 
+### Executing Docker Commands w/o Sudo
+* If you try to run this as a named user, rather than a root user, you will be unable to run the command properly. To fix this, and you want to avoid typing sudo all the time, use the command we used to add the user to the sudo group-- namely, the **sudo usermod -aG <group> <user>**, in which the group will be 'docker', and the user will be whatever you named your user. To apply the changes, you can either log out of the server or do **su - <user>**, and then **id -nG**-- which should output <user> sudo docker 
+
+### Using the Docker Command 
+* The syntax for running the docker command is as follows: docker [option] [command] [arguments]. If you would like to view all the available subcommands, type **docker**, and if you wish to view the options available for that subcommand, run **docker <subcommand> --help** or **docker info** for system-wide information about Docker. 
+* The subcommands are as follows: 
+* attach - Attach local standard input, output, and error streams to a running container
+* build - Build an image from a Dockerfile
+* commit - Create a new image from a container's changes
+* cp - Copy files/folders between a container and the local filesystem
+* create - Create a new container
+* diff - Inspect changes to files or directories on a container's filesystem
+* events - Get real time events from the server
+* exec - Run a command in a running container
+* export - Export a container's filesystem as a tar archive
+* history - Show the history of an image
+* images - List images
+* import - Import the contents from a tarball to create a filesystem image
+* info - Display system-wide information
+* inspect - Return low-level information on Docker objects
+* kill - Kill one or more running containers
+* load - Load an image from a tar archive or STDIN
+* login - Log in to a Docker registry
+* logout - Log out from a Docker registry
+* logs - Fetch the logs of a container
+* pause - Pause all processes within one or more containers
+* port - List port mappings or a specific mapping for the container
+* ps - List containers
+* pull - Pull an image or a repository from a registry
+* push - Push an image or a repository to a registry
+* rename - Rename a container
+* restart - Restart one or more containers
+* rm - Remove one or more containers
+* rmi         Remove one or more images
+* run         Run a command in a new container
+* save        Save one or more images to a tar archive (streamed to STDOUT by default)
+* search      Search the Docker Hub for images
+* start       Start one or more stopped containers
+* stats       Display a live stream of container(s) resource usage statistics
+* stop        Stop one or more running containers
+* tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+* top         Display the running processes of a container
+* unpause     Unpause all processes within one or more containers
+* update      Update configuration of one or more containers
+* version     Show the Docker version information
+* wait        Block until one or more containers stop, then print their exit codes
