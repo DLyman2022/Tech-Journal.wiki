@@ -1,0 +1,1 @@
+WordPress is downloadable software-- It is a content management system that is written in PHP, which has also been paired with a MySQL/MariaDB database. It is extremely useful (if you can get it running), and it isn't hard to implement (depending on your Operating System-- Windows might take a lot longer than an Ubuntu-based Linux or CentOS 7/8) 
