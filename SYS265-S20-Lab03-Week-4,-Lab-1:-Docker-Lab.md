@@ -83,4 +83,19 @@
 * If you want to test out your sudo user access, just type out **docker version**, which should show that you have at least basic access.
 
 ## Docker Commands/More Docker
-* Quick usage of commands for our Docker system include running hello-world through Docker. To do this
+* Quick usage of commands for our Docker system include running hello-world through Docker. To do this, use **docker run hello-world**, which should print Hello from Docker! among many other lines of text (until we get back to our empty line).
+
+* Earlier, we installed docker-ce-- this time, we want to do **sudo apt install docker-compose** (you should be able to run it without sudo, as long as you're in root-- but if you aren't, that should work)
+* Run docker-compose version to verify that it has been installed, and run docker images to list the downloaded images that exist on docker01. You may also find it useful to run cat /etc/lsb-release to view the current version of Ubuntu on docker01, echo "current kernel is:$(uname -a)" to print out the current version of docker01's linux kernel, and docker run -it archlinux /bin/uname -a to both print out the kernel being used by the Ubuntu container while invoking the container of the stored Ubuntu image, in addition to an interactive bash command prompt.
+* Later down the road, you will need to allow some ports through one of two ways-- you can install firewalld to get the firewall-cmd commands, or you can run sudo ufw allow <port>-- you can also go a step further and do sudo ufw allow <port/tcp or /udp>. In our case, we would want to type in either **firewall-cmd --add-port=32768/tcp --permanent** or **sudo ufw allow 32768/tcp**, and then go to **http://docker01-yourname:32768**. We should run into the test app (which you can setup by running **docker run -d -P training/webapp pytohn app.py** and then **docker ps** to make sure that container is running).
+* If that wasn't your case, however, keep trying and troubleshoot! Once everything has worked according to plan, check for the name of the python 'testapp' and use **docker stop <whatevernameispresentthere>**
+
+## Last Step! Dockerizing Wordpress!
+* This is actually quite simple to start. First and foremost, you want to make sure you create an empty project directory-- which in his case should be made by **mkdir wordpress**. You will then **cd wordpress** to go to that directory, and then you will use the text editor of your choice (vi, vim, nano, et cetera) to create a docker-compose.yml file. You will want to make sure the configuration and spacings are identical to what is presented on step 3 from [this site](https://docs.docker.com/compose/wordpress/). 
+* You will then run **docker-compose up -d** from the WordPress directory, and by then, you should be able to access your docker01 site from port 8000. The correct address would look something like this: **http://docker01-yourname:8000/**. You will have to set up WordPress from here, but it shouldn't take more than five minutes to implement!
+
+### Things to Learn:
+* (1) [[WordPress]]
+* (2) [[Docker]]
+* (3) [[Adduser]]
+
