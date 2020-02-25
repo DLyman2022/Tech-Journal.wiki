@@ -27,7 +27,11 @@
 * The commands to run here are important...:
 - sudo useradd -m -d /home/sys265 -s /bin/bash sys265
 - sudo mkdir /home/sys265/.ssh
-- sudo cp <SYS265 directory>/Linux
-- sudo
-- sudo
-- sudo
+- sudo cp <SYS265 directory>/linux/public-keys/id_rsa.pub /home/sys265/.ssh/authorized_keys
+- sudo chmod 700 /home/sys265/.ssh
+- sudo chmod 600 /home/sys265/.ssh/authorized_keys
+- sudo chown -R sys265:sys265 /home/sys265/.ssh 
+* If you run the ssh-keygen command for sys265-- there shall be no issue, but if you did it for your system-- that's totally fine, but you have given yourself a couple of extra steps. If all is well, you should be able to do **ssh sys265@docker01-yourname**-- if it asks you for the password or passphrase, run the following command to allow passwordless logins. The command is: **eval $(ssh-agent -s)**, and the command to add the SSH private key to the ssh-agent (using **ssh-add ~/.ssh/id_rsa**). Once everything has been done correctly, you should be able to SSH without issues. 
+* To modify your script to be more than just a place for placeholder text, use the lines (defined by the sudo command) above, but replace sys265 with $1-- this will allow whatever you execute the file as (be it ./secure-ssh.sh fakeuser or batman) to be created. 
+* The script that I wrote works just about as well as it should, but it has run into two similar errors time-and-time again, that I am unable to rectify at this time. The passwordless login does not work post-execution, and some crucial parts of the program cannot be found (for some reason or another). 
+* If you, however, have everything working, try executing the file (as demonstrated above), using cat to display the script and ssh to connect to the user. You should also send a direct link to the new secure-ssh.sh file from your github to show the change from placeholder to passwordless wonder!
