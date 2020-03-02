@@ -14,6 +14,24 @@
 * You may also find it useful to create a named sudo user bearing the first initial.lastname (MStafford, RWestman, LFitzhughes, etc) format. When adding them to the groups mentioned below, replace <deployer> with your first initial and your last name-- I would still recommend adding deployer (if not strongly encourage) to the wheel/sudo groups. 
 * To add these users to sudo/wheel groups-- sudo is the sudo group for Ubuntu, wheel is the sudo group for CentOS-- use the command 'usermod -aG wheel <user>' or 'usermod -aG sudo <user>'. 
 * On the mgmt01 system, remove the DNS records for web01, nmon01, centos8 and docker01 if they exist on the system, and add the three new systems. You should make sure that not only the host is being created in this instance, but that the PTR (pointer) record is being created alongside the A (host) record. The addresses should match the ones given above. 
-* To make sure things are up and running (initially), run a couple of commands using PuTTY (or ssh through PowerShell). The first command should be **nslookup controller-<yourname> ad01-<yourname>**, and the commands that follow should be **ping -c1 ansible1-yourname**, **ping -c1 ansible2-yourname** and **ping -c1 champlain.edu**. Assuming everything goes right-- congratulations on the basic connectivity! If not, troubleshoot the issues and practice, practice, practice!
 
-##
+### Testing Phase (Checkpoint #1) 
+* To make sure things are up and running (initially), run a couple of commands using PuTTY (or ssh through PowerShell). The first command should be **nslookup controller-<yourname> ad01-<yourname>**, and the commands that follow should be **ping -c1 ansible1-yourname**, **ping -c1 ansible2-yourname** and **ping -c1 champlain.edu**. Assuming everything goes right-- congratulations on the basic connectivity! If not, troubleshoot the issues and practice, practice, practice!
+* Another test that should be conducted involves using the named sudo user (such as mentioned above) to switch to the user deployer. The command in question is (from the named sudo user) **sudo su - deployer**, which will prompt a password. From there, the user (deployer) should run sudo -i, which should prompt them for a password for deployer to elevate them to the root user. 
+
+## Installing Ansible 
+* The following steps are easy command-line prompts that will help install ansible and other subsequent items (dependencies, repositories, et cetera). 
+* The commands (as follows):
+- sudo apt-add-repository ppa:ansible/ansible
+- sudo apt-get update
+- sudo apt-get install sshpass ansible -y
+- sudo apt-get install python-pip python-setuptools -y
+- sudo pip install wheel pywinrm pywinrm[kerberos]
+* When everything above has finally been installed and configured, run **ansible --version** to check the version of Ansible you're running on. 
+
+## Ansible Aftermath
+* At this point, you should have already created sudo users named 'deployer' for both the ansible1 and ansible2 systems-- if this is untrue, take the time to create them. The next step is allowing them to elevate to root without the need for a password. 
+* This can be done a number of ways, but the way I have come to perform this action (at least for now) is by going to the /etc/sudoers file, finding the wheel/sudo group, and make sure that you uncomment the section that allows passwordless elevation. You can also script the addition to /etc/sudoers.d by adding: 
+- deployer          ALL=(ALL)        NOPASSWD: ALL (Space things equally between the words) 
+* On the controller system, create an RSA key pair as the user 'deployer', (this can be done through the command **ssh-keygen -t rsa -C "<name>"), and make sure the passphrase is recorded for later use. When the key has been created, use ssh-copy-id <name> to add the key to the deployer accounts on both ansible1 and 2. 
+* Following this action, run eval **$(ssh-agent)**, **ssh-add -t <number-of-seconds, example of 14400>**, and then enter the passphrase you set previously, and try to ssh using the format of deployer@ansible1 or ansible2-yourname
