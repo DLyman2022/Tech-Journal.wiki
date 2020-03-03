@@ -31,7 +31,14 @@
 
 ## Ansible Aftermath
 * At this point, you should have already created sudo users named 'deployer' for both the ansible1 and ansible2 systems-- if this is untrue, take the time to create them. The next step is allowing them to elevate to root without the need for a password. 
-* This can be done a number of ways, but the way I have come to perform this action (at least for now) is by going to the /etc/sudoers file, finding the wheel/sudo group, and make sure that you uncomment the section that allows passwordless elevation. You can also script the addition to /etc/sudoers.d by adding: 
+* This can be done a number of ways, but the way I have come to perform this action (at least for now) is by going to the /etc/sudoers file, finding the wheel/sudo group, and make sure that you uncomment the section that allows passwordless elevation, which should be *Same thing but with wheel* in the contents of the file. You can also script the addition to /etc/sudoers.d by adding: 
 - deployer          ALL=(ALL)        NOPASSWD: ALL (Space things equally between the words) 
 * On the controller system, create an RSA key pair as the user 'deployer', (this can be done through the command **ssh-keygen -t rsa -C "<name>"), and make sure the passphrase is recorded for later use. When the key has been created, use ssh-copy-id <name> to add the key to the deployer accounts on both ansible1 and 2. 
-* Following this action, run eval **$(ssh-agent)**, **ssh-add -t <number-of-seconds, example of 14400>**, and then enter the passphrase you set previously, and try to ssh using the format of deployer@ansible1 or ansible2-yourname
+* Following this action, run eval **$(ssh-agent)**, **ssh-add -t <number-of-seconds, example of 14400>**, and then enter the passphrase you set previously on both ansible1 and 2, and then try to ssh using the format of deployer@ansible1 or ansible2-yourname. You should not be met with a password requirement as a result.
+* Moving forward, given that both ansible1 and 2 should resolve via DNS, go to the deployer on the 'controller' system, and run a few commands:
+- pwd (Should be met with /home/deployer)
+- mkdir -p ansible/roles
+- cd ansible/ (To get into the directory, changing from ~ to ~/ansible$)
+- nano inventory.txt (or w/e you like... but create the file either way)
+- cat inventory.txt (Should show contents of file, which should just contain ansible1-yourname and ansible2-yourname)
+- While also in the ansible directory, run **ansible all -m ping -i inventory.txt** to confirm basic connectivity, and then additional commands (such as **ansible all -a id -i inventory.txt**)
