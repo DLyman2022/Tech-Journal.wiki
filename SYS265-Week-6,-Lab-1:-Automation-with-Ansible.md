@@ -94,6 +94,7 @@ As follows:
 - ------state: present
 * Run the playbook by using ansible-playbook -i inventory.txt roles/windows_software.yml --ask-pass, and adjust the state from 'present' to 'absent' once completed. Run the playbook again, and notice the packages have gone away as a result.  
 * Another task is to install Notepad++, but how to do it is rather straightforward. Using the same playbook above, remove firefox and 7zip, and replace it with notepadplusplus. Make sure the state has gone from absent to present, and once the changes have been made, run the playbook once more. 
+* Once you have run the playbook, you can run the following into Powershell to show Chocolatey (including the file, core extension), 7zip.install, and the notepadpluss.install/notepadplus 7.8.4. (**C:\ProgramData\chocolatey\bin/choco.exe list --local-only**)
 * Congratulations! You've reached the end, and you can now be an 'Ansible Expert'-- at least until we move on from Ansible related content.  
 
 
