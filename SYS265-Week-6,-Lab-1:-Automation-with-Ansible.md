@@ -62,4 +62,36 @@
 
 ## Deploying your OWN role
 * If you go to [Ansible Galaxy](https://galaxy.ansible.com/), you may search for numerous roles that you can deploy. For the sake of time, I did Nginx from this [role](https://galaxy.ansible.com/geerlingguy/nginx), and I used both the example playbook from the role, whilst adding a couple of other lines to ensure that I could access the site by hostname and IP.
-* Some lines to consider include adding the *become: true* line to the original playbook, and mostly everything from [here](https://serverfault.com/questions/946089/how-to-configure-nginx-access-from-web-browser-using-ansible-playbook) so that accessing the site by hostname and IP is possible. I didn't add **name: Ansible copy file to remote server**, or anything up to 'force', but I did add lines (also addressed in the previous link) that addressed allowing the services through the firewall while automating firewall-cmd --reload with the final line (Bounce firewalld)
+* Some lines to consider include adding the *become: true* line to the original playbook, and mostly everything from [here](https://serverfault.com/questions/946089/how-to-configure-nginx-access-from-web-browser-using-ansible-playbook) so that accessing the site by hostname and IP is possible. I didn't add **name: Ansible copy file to remote server**, or anything up to 'force', but I did add lines (also addressed in the previous link) that addressed allowing the services through the firewall while automating firewall-cmd --reload with the final line (Bounce firewalld). 
+* Now, to execute the playbook, run the command **ansible-playbook -i inventory.txt roles/nginx.yml** (assuming that you named the file nginx.yml), and enter your passphrase to execute all of the tasks.
+* Assuming everything was executed correctly, go to http://IP_Address_of_ansible1 or http://ansible1-yourname.yourname.local to access your NGiNX system.
+
+## Preparing MGMT01 for Ansible
+* For this portion, you will want to use Powershell from an elevated position (Run as Administrator), and then use **cd ~** to go to the -adm user (PS C:\Users\your.name-adm>). From there, run the following commands:
+- wget https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 -outfile ansible.ps1
+- ls .\ansible.ps1
+- Unblock-File .\ansible.ps1
+- .\ansible.ps1 -Verbose ( This will run through and make sure the machine is already prepared for ansible-- if you are waiting more than three minutes, restart your machine and then run that same command again to go through each 'step' that the script is meant to go over )
+* Update the inventory.txt file, and add the [windows] group below ansible2-yourname. Below [windows], you will enter mgmt01-yourname, and below that, [windows:vars]. Under the [windows:vars], add the following: 
+- ansible_user=your.name-adm@yourname.local
+- ansible_connection=winrm
+- ansible_winrm_server_cert_validation=ignore
+- ansible_winrm_transport=ntlm
+- ansible_winrm_port=5986
+* Following this, run **ansible windows -i inventory.txt -m win_ping --ask-pass** to ping mgmt01-yourname.
+* The playbook, which should be under roles/windows_software.yml, should identify a host (hosts: windows), have a name, should run some tasks, such as win_chocolatey:, which should install firefox and 7zip. It may be preconfigured, but if it isn't, it will function a LOT like the one used to deploy nginx-- albeit not as lengthy.
+As follows:
+- ---
+- -name: install windows applications
+- hosts: windows
+- tasks:
+- --- name: Install Firefox and 7zip
+- --- win_chocolatey:
+- ------name:
+- ----- - firefox
+- ----- - 7zip
+- ------state: present
+* Run the playbook by using ansible-playbook -i inventory.txt roles/windows_software.yml --ask-pass, and adjust the state from 'present' to 'absent' once completed. Run the playbook again, and notice the packages have gone away as a result.  
+* Another task is to install Notepad++, but how to do it is rather straightforward. Using the same playbook above, remove firefox and 7zip, and replace it with notepadplusplus. Make sure the state has gone from absent to present, and once the changes have been made, run the playbook once more. 
+
+
