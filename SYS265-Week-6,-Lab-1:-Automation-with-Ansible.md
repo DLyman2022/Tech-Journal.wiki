@@ -1,5 +1,6 @@
 * 3/2/2020: Lab05: Automation with Ansible-- Quick rundown for understanding. This lab is an extension of the Automation that took place in System Administration 1 (SYS255), which extends upon the previous topics to include both advanced topics and Windows in the process. As a result, we should be able to control our server environments using Ansible on our Ubuntu systems.
 
+* Disclaimer: Every word highlighted in blue will link to configuration files that made these playbooks successful. 
 ### Condolences and Grievances
 * This lab is going to bring about many changes to the environment that we have all (hopefully) come to love. We will be saying farewell to web01, nmon01, Centos 8 (test), and docker01-- much to the chagrin of those who have fallen in love with them, but much to the celebration of those who despised some (if not all) of the boxes. 
 * Older boxes, such as ad01, wks01, mgmt01, and fw01, will still continue to be up and running.
@@ -93,5 +94,6 @@ As follows:
 - ------state: present
 * Run the playbook by using ansible-playbook -i inventory.txt roles/windows_software.yml --ask-pass, and adjust the state from 'present' to 'absent' once completed. Run the playbook again, and notice the packages have gone away as a result.  
 * Another task is to install Notepad++, but how to do it is rather straightforward. Using the same playbook above, remove firefox and 7zip, and replace it with notepadplusplus. Make sure the state has gone from absent to present, and once the changes have been made, run the playbook once more. 
+* Congratulations! You've reached the end, and you can now be an 'Ansible Expert'-- at least until we move on from Ansible related content.  
 
 
