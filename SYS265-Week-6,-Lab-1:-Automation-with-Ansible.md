@@ -41,4 +41,25 @@
 - cd ansible/ (To get into the directory, changing from ~ to ~/ansible$)
 - nano inventory.txt (or w/e you like... but create the file either way)
 - cat inventory.txt (Should show contents of file, which should just contain ansible1-yourname and ansible2-yourname)
-- While also in the ansible directory, run **ansible all -m ping -i inventory.txt** to confirm basic connectivity, and then additional commands (such as **ansible all -a id -i inventory.txt**)
+- While also in the ansible directory, run **ansible all -m ping -i inventory.txt** to confirm basic connectivity, and then additional commands (such as **ansible all -a id -i inventory.txt**). 
+
+## Webmin and Playbook execution
+* The first thing you want to do is go back to the inventory.txt file, and add [webmin] above ansible2, so that our hosts can be categorized by type. Run **ansible webmin -m ping -i inventory.txt** to ping JUST the [webmin] hosts. You may use **cat** to look at the file before running the command, just to make sure the tag has been applied successfully. If successful, only ansible2 will have been pinged. 
+* Following this, run **ansible-galaxy install semuadmin.webmin -p roles/**, which will install the webmin role. When you run the command **ls roles/**, you will find (if installed correctly) semuadmin.webmin.
+* Afterwards, create a playbook named webmin.yml within the roles directory (/roles/), which should read like: 
+* ( '-' will indicate a space (when indented), not including the ---, - name, and - semuadmin.webmin)
+* ---
+- -name: webmin SYS265
+- hosts: webmin
+- become: true
+- vars:
+- --install_utilities: true
+- --firewalld_enable: true
+- roles: 
+- - semuadmin.webmin
+
+* Afterwards, run **ansible-playbook -i inventory.txt roles/webmin.yml**-- this executes the playbook. After that, go to ansible2-yourname.yourname.local:10000 to access the web client, and log in using credentials assigned to root, such as the username 'root' and the password you have assigned for that user. If successful, you should have access to the user interface. 
+
+## Deploying your OWN role
+* If you go to [Ansible Galaxy](https://galaxy.ansible.com/), you may search for numerous roles that you can deploy. For the sake of time, I did Nginx from this [role](https://galaxy.ansible.com/geerlingguy/nginx), and I used both the example playbook from the role, whilst adding a couple of other lines to ensure that I could access the site by hostname and IP.
+* Some lines to consider include adding the *become: true* line to the original playbook, and mostly everything from [here](https://serverfault.com/questions/946089/how-to-configure-nginx-access-from-web-browser-using-ansible-playbook) so that accessing the site by hostname and IP is possible. I didn't add **name: Ansible copy file to remote server**, or anything up to 'force', but I did add lines (also addressed in the previous link) that addressed allowing the services through the firewall while automating firewall-cmd --reload with the final line (Bounce firewalld)
