@@ -1,0 +1,12 @@
+* 9/11/20 Lab 2-1: Subnet Design: Rundown of lab ==> The point of this lab was to not only design the addressing table we would be using (as we were only provided the VLAN numbers, VLAN names, and 'Hosts Needed') but to virtually start building that network in packet tracer by configuring numerous switches with specific VLANs, assigning IP addresses within the range of the VLAN's address, correctly wiring each device and configuring numerous ports-- and that is just to name a few. The end-goal is to make sure all devices-- regardless of east or west switch affiliation-- can make contact with one another.
+----------------------------------------------------------------------------------------------------------------
+## Prerequisites: Setup stage
+* First things first: You can't just stick any ol' IP address into a table and expect it to work flawlessly, and I learned this the hard way the first time I created my 'Design Addressing' table. The smartest thing to do is rearrange the table so that the system with the greatest number of students is placed at the top, and the second-greatest will follow, as will the third-greatest until you have reached the VLAN with the fewest number of students. In our case, I had to start at VLAN 200 with 900 hosts, before going to VLAN 210 with 650 hosts, 450 hosts with VLAN 110, 250 hosts with VLAN 1, 200 hosts with VLAN 100, and 35 hosts for both VLANs 130 and 140. 
+
+### Prerequisites met? Congratulations!
+* You've met the prerequisite step(s)? Congratulations on the advantageous achievement! You are now ready to move onto the lab itself!
+* Formulating the address table wasn't enough-- if you want the 'rubber to hit the road', you need to put that plan into action. 
+
+## Step 1: Edge Configuration
+* The first thing we need to do is look at the four edge switches-- two from the east and two from the west named East-Edge-01 and East-Edge-02 and West-Edge-01 and West-Edge-02 respectively. You must add VLANs to the VLAN database by clicking on any one of the four edge switches, and going towards the **Config** tab. From there, under 'Switching' you should see **VLAN Database**-- from there you will add both VLANs 100 and 110 to every edge switch. 
+* Once you have completed that, you will add VLANs 130 and 140 ONLY to East-02 and West-02. From there, you will go to each edge switch and assign the VLANs to specific ports. You can do this one of two ways-- the far more tedious one-by-one method where you will add the 
