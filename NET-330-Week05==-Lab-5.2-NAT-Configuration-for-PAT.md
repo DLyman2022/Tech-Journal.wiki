@@ -1,0 +1,16 @@
+* 10/5/20- Lab 5-2, NAT Configuration for PAT (Port Address Translation)-- Rundown for understanding: Configure the topology so that the private address PC will all be able to use 30.0.0.120 as their shared Public IP address. We are running on a 192.168.0.0 network with a single public address-- 30.0.0.120
+## Configuring Router Interfaces
+* This should be routine now...but it's always good to have a refresher!
+* First things first, make sure you use **enable**, and follow it up with **hostname <name, i.e; Router1>** and then follow it up with interface fastethernet 0/0 and serial 0/0/0. On Router 1's FE 0/0 port, the IP will be 192.168.0.1 with a netmask of /24 (255.255.255.0), and on the Serial 0/0/0 port, 30.0.0.1 with a /8 subnet (255.0.0.0).
+* On the opposite router, Router2, FE will follow 20.0.0.1/8 (255.0.0.0) and Serial 0/0/0 will follow 30.0.0.2/8 (255.0.0.0).
+### Configuring Router
+* On Router1, you will need to see the default route (Gateway of last resort) to Router 2, which means you will follow the following syntax: **ip route <prefix> <mask> <address>**, where the <prefix>, an address such as 209.152.202.2, will be shown how to route packets from that network to whatever is specified in <address>. 209.152.202.2 would route packets by 209.152.203.1 if the address is set. An example of this might look like:
+- ip route 209.152.202.2 255.255.255.0 209.152.203.1
+* In our case, however, the command is going to be along the lines of **ip route 0.0.0.0 0.0.0.0 30.0.0.2**, and as a result, there shouldn't be any connectivity between PCs and any of the external networks/servers-- a ping to the 20.0.0.2 device should fail. 
+## Configuring PAT on Router 1
+* We need to define the "Inside" and "Outside" interfaces, you can do this by being in config mode for a specific interface (FE 0/0 or Serial 0/0/0), and running ip nat inside and ip nat outside for the specific interfaces. In the case of Lab 5.1, FE 0/0 was ip nat inside, and Serial 0/0/0 was ip nat outside.
+* Next, we are going to create an address pool under the name 'test' for the public IP address that the 192.168 clients are able to use, the only catch being that there is only ONE IP in the pool (30.0.0.120).
+- The syntax here is **ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0**, which should translate to **ip nat pool <poolname> <ip start> <ip finish> netmask <netmask>**
+* Next on our list is the access-list creation that will help us define which internal IP's can use the Public IP pool test, and this can be accomplished by (while in config-- same as the last command) **access-list 1 permit 192.168.0.0 0.0.0.255**
+* Almost there! The final command will assign pool and access rule to the interface with the nat statement, essentially saying that access-list 1 is able to be translated to the 'PAT I" from the pool named "test" when going from "in to out". The command is: **ip nat inside list 1 pool test overload**-- the "overload" states that the IP can be used by many clients-- up to 64,000!
+* If everything went according to plan, and PAT should be working, the 20.0.0.2 address should be able to be browsed by multiple PCs. If you want further verification, go back to Router1, and (while not in config mode), run show ip nat translations-- if nothing appears something went wrong, BUT if something appears all is A-O.K.
