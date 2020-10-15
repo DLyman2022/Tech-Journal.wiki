@@ -59,3 +59,15 @@
 * For LAN-to-DMZ, you will want to create a firewall rule that allows 80/tcp from LAN to web01, whilst also creating a firewall rule on DMZ-to-LAN that allows established connections back through the firewall-- to make sure things are working, run 172.16.50.3 in the browser when on wks1.
 
 ## LAN-to-WAN 
+* Associate this with the appropriate zone policy (LAN), and the setup for the rule is increasingly simple
+- default-action drop
+- enable-default-log 
+- action accept (under rule 1)
+* Commit and save
+
+## WAN-to-LAN 
+* This is even more daunting than the first-- you have to write a rule and associate it under the policy (WAN) while allowing established connections
+
+## Creating LAN/MGMT Zones on fw-mgmt
+* For the final portion, refer to [https://docs.google.com/document/d/19VfXUchEghMumX-pMmHDdewJnF3m8sApATK0srUq_q8/edit](https://docs.google.com/document/d/19VfXUchEghMumX-pMmHDdewJnF3m8sApATK0srUq_q8/edit) 
+* Final test, browse to web01 (172.16.50.3) and ping google.com -n 1 through powershell-- if these work, congratulations, if they don't-- troubleshoot!
