@@ -71,3 +71,5 @@
 ## Creating LAN/MGMT Zones on fw-mgmt
 * For the final portion, refer to [https://docs.google.com/document/d/19VfXUchEghMumX-pMmHDdewJnF3m8sApATK0srUq_q8/edit](https://docs.google.com/document/d/19VfXUchEghMumX-pMmHDdewJnF3m8sApATK0srUq_q8/edit) 
 * Final test, browse to web01 (172.16.50.3) and ping google.com -n 1 through powershell-- if these work, congratulations, if they don't-- troubleshoot!
+### Bonus 
+* [https://docs.google.com/document/d/1eDqB6FU58E1J23hECvWqBEbKdKCZriE2G-uEYlCzsrg/edit#heading=h.9jm4cyat8sou](https://docs.google.com/document/d/1eDqB6FU58E1J23hECvWqBEbKdKCZriE2G-uEYlCzsrg/edit#heading=h.9jm4cyat8sou)
