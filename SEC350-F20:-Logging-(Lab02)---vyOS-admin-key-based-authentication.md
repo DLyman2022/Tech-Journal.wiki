@@ -38,3 +38,7 @@
 ### Generating auth logs on vyOS and web01
 * Using PuTTY, use the .32 address and port 2222 (refer to jumpbox at top of the page), and log in as your.name@cyber.local, and then use ssh vyos@10.0.17.x (get it wrong at least once), and then ssh yourname@172.16.50.3, and then run **logger -t SEC350 "SSH from SEC350.Cyber.Local -> FW01 -> WEB01"
 * From here, you should be all set!
+## Bonus!!
+* adding named user admin to VyOS (set system login user <name> authentication plaintext-password '')
+* Also run **set system login user name full-name 'FNAME LNAME'**
+* While on the sec350 machine (jumpbox): ssh-keygen, ssh-copy-id name@fw1-name
