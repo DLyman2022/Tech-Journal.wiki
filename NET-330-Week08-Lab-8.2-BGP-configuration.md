@@ -17,4 +17,12 @@
 **router bgp 5132**, **neighbor 192.168.4.1 remote-as 2054**, **network 192.168.4.0 mask 255.255.255.252**, **network 10.200.24.0 mask 255.255.255.0**-- the process should be like clockwork, but practice makes perfect in this completely tedious setup where we can't configure multiple devices/ports at one time.
 ## BGP Routing on Partner Company
 * You don't need to hear again (but you will): CONFIGURE THOSE INTERFACES!
-* The commands, in sequential order, are: **router bgp 34908**, **neighbor 192.168.3.1 remote-as 2054**, **network 192.168.3.0 mask 255.255.255.252**, **network 10.15.6.0 mask 255.255.255.0**
+* The commands, in sequential order, are: **router bgp 34908**, **neighbor 192.168.3.1 remote-as 2054**, **network 192.168.3.0 mask 255.255.255.252**, **network 10.15.6.0 mask 255.255.255.0**.
+### Final tests + Final Configuration Step 
+* Configure BTV for BGP first, by running **router bgp 3033**, **neighbor 192.168.2.1 remote-as 1010**.
+* Before we run the tests, we want to do the following on the BTV-Router, post BGP configuration: 
+- 1. In CLI or the config tab, run 0.0.0.0 0.0.0.0 for 192.168.2.1, 
+- 2. Then while in config-router for OSPF, run "default-information originate" to send default route to all other routers in the area.
+- 3. Run (while in BGP config) "redistribute ospf 1" so that all of the routes in Foster 202 Company are advertised.
+* After these steps, you will want to run **show ip route** or **sh ip route** on the Pacific ISP, Vermont ISP, and the BTV-Router while in Router#-- the result should be the network addresses for all systems in our overarching network-- if you see results that say otherwise, troubleshoot one step at a time!
+* Also, make sure Customer PC is able to ping the Data-Center PC/Station-- if successful, congratulations and c'est la vie! Otherwise, troubleshoot, troubleshoot, troubleshoot! 
