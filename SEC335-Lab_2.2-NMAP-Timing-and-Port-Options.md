@@ -21,7 +21,7 @@
 ## Third set of scans
 * Now, assuming we are only testing for any 80/tcp ports, filtered or open, the correct syntax would be: sudo nmap -PS -p 80 -Pn -iL livehost2.txt (-p ==> Allows it to only scan specified ports)
 * However if you just wanted the ones that are specified open, run sudo nmap -PS -p 80 -iL livehost2.txt or w/e your filename is called.
-## Fourth set of scans
+## Fourth set of scans and beyond
 * To run OS detection scans, use the same syntax as listed (although your IPs can be different) ==> sudo nmap -F (fast scan) -O (OS Detection) 192.168.4.241,243,246
 * The -p option can act as a range, or a set of particular ports. The range would look like x-y while the set would look like x,y. Also, in conjunction with -O, you can use -p and -sV to find that particular service/service version is running by using sudo nmap -p <port.number> -sV <IP Address> -Pn (Or you can omit the -Pn and run it like normal)
 * Also, without forgetting-- don't forget about fping! The correct syntax for fping is ==> fping -g <network.ip/mask>, and you can ping sweep an entire network to see what is alive and/or unreachable!  
