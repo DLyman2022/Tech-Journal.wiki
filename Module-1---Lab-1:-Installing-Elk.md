@@ -26,4 +26,27 @@ wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add
 ``` 
 ### Installing additional packag(es)/Repository definition(s) and installing Elasticsearch
 * Before installing the package for apt-transport-https, you will want to update your repositories. This can be done by running: **sudo apt-get update** and then following it up by running **sudo apt-get install apt-transport-https**
-* After this, you can add the repository definitions for either one that contains only features that have been licensed under Apache 2.0 (OSS Elasticsearch) 
+* After this, you can add the repository definitions for either one that contains only features that have been licensed under Apache 2.0 (OSS Elasticsearch), or just a general repository definition for Elasticsearch
+``` 
+(FOR OSS Elasticsearch)
+echo "deb https://artifacts.elastic.co/packages/oss-7.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-7.x.list
+```
+```
+(FOR BASIC REPO DEFINITION)
+echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-7.x.list
+```
+* Following this, you will run **sudo apt-get update** and **sudo apt-get install elasticsearch** to update your repositories first and then install Elasticsearch afterwards.
+### Creating/Editing elasticsearch.yml
+* This config file consists of general settings (such as node names), network settings (hosts and ports just to name a few) and where we should find data that has been stored, or where there is memory, log files, et cetera. We're dealing with a local VM through VCenter, so we want to make sure it is bonded to a Private IP or just localhost. I personally used the Private IP option.
+* Below, coupled with the command to use to edit the file, is what you should add to the file.
+```
+(This is the file to travel to)
+sudo vim /etc/elasticsearch/elasticsearch.yml
+
+# You will have to update these portions, either by uncommenting, updating, or adding to the Network section or subsequent sections where the options may/may not be.
+network.host: "<PrivateIP>" (Use the IP assigned to your box)
+http.port:9200
+cluster.initial_master_nodes: ["<PrivateIP>"]
+
+
+```
