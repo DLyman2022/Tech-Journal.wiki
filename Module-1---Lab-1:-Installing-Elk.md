@@ -101,7 +101,7 @@ input {
 
 file {
 
-path => "/home/ubuntu/apache-daily-access.log"
+path => "/home/(yourname)/apache-daily-access.log"
 
 start_position => "beginning"
 
@@ -143,3 +143,10 @@ hosts => ["localhost:9200"] (Personally, I changed this to my private IP instead
 
 }
 ```
+* From here, you can run **sudo service logstash start** to start logstash. 
+### Tests to make sure things work/function right
+* Here are a couple tests-- not too many-- to make sure things work:
+1) Go to Stack Management ==> Kibana ==> Index Patterns
+   - From there, when creating an index pattern, try to do logstash-* (It should find it... if not, check your config file. Personally, Instead of sincedb_path, I accidentally put sinceb_path and had to fix that in the config file. )
+2) Go to the Discover Tab in Kibana to make sure the data you imported actually works. If not, again-- check to make sure files and configs are done correctly.
+3) Going to your http://(privateip):5601 address should work-- will have to troubleshoot if this doesn't work.
