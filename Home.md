@@ -6,6 +6,7 @@
 * [[SEC350-F20]]
 * [[SEC335-S21]]
 * [[SEC-300-71-F21 Landing Page]]
+* [[SEC-300-71-S22 Threat Intel-Emulation]]
 
 ***
 # Topics
