@@ -13,19 +13,34 @@ The attack that I am emulating uses at least 7 steps, which require execution, d
 * Making our machine vulnerable (Windows Firewall/Antivirus off).
 * Make sure you have enough privleges (either by user or the network) to execute every command.
 
+(Quickly, the steps may be a bit out of order, but I am following this based on the ATT&CK Navigator Layers that you can find with the MITRE link) 
 ### Understanding (Mentioning the steps)
 ### Step 1: Execution (Powershell)
+**1A** - Execution (TA0002) + Command and Scripting Interpreter: Powershell (T1059.001)
 
+Normally, the Poseidon Group uses Information Gathering Tools (IGT), which includes the Powershell components, which of course means that Powershell is also the command/script interpreter that is used if it 'employs' components of it. For example, using Caldera the command used was: 
+
+```
+
+```
 ### Step 2: Defense Evasion (Masquerading)
+**1A** - Defense Evasion (TA0005) + Masquerading - Match Legitimate Name or Location (T1036.005)
 
 ### Step 3: Credential Access (OS Credential Dumping) 
+**1A** - Credential Access (TA0006) + OS Credential Dumping (T1003)
 
 ### Step 4: Discovery (Domain and Local Accounts)
+_Technically speaking, I can combine the next 4 steps into one 'conglomerate', but I figured it would be easier to read this way._ 
+
+**1A** - Discovery (TA0007) + Account Discovery (Local + Domain) (T1087.001/.002)
+
 
 ### Step 5: Discovery (Process Discovery)
+**1A** - Discovery (TA0007) + Process Discovery (T1057)
 
 ### Step 6: Discovery (System Network Connections)
+**1A** - Discovery (TA0007) + System Network Connections Discovery (T1049)
 
 ### Step 7: Discovery (System Service Discovery) 
+**1A** - Discovery (TA0007) + System Service Discovery (T1007)
 
-[^1]: https://securelist.com/poseidon-group-a-targeted-attack-boutique-specializing-in-global-cyber-espionage/73673/ 
