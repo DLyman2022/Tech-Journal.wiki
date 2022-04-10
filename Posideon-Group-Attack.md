@@ -5,7 +5,7 @@ The attack that I am going to show here should not be performed with malicious i
 
 The attack(s) themselves are likely to have variety as each attack is likely to be similar in how it is pulled off, but different regarding the information pulled out. As it would go, the Poseidon Group will run targeted attacks to gather information from a number of company networks. Typically, this is done by spearphishing, as mentioned by [Secure List](https://securelist.com/poseidon-group-a-targeted-attack-boutique-specializing-in-global-cyber-espionage/73673/), as well as packaging it with types of embedded elements that can get executed. From here, they will exfiltrate the information they gather and then use it to blackmail the companies into a contract, acting as a sort of security firm-- which can likely be used for purposes relating to persistence, or gaining a foothold in the network. 
 
-The attack that I am emulating uses at least 7 steps, which require execution, defense evasion, credential access, and numerous discovery techniques. This is the one and only scenario that I ran, which was designed to emulate the flow (minus exfiltration) of the attack based on the techniques provided by Mitre[Mitre ](https://attack.mitre.org/groups/G0033/). While the stakes are a lot different in this emulation process, there are a couple of prerequisites that may not necessarily be required in the actual attack (as the actual attack might be performed a lot differently in terms of Inital Access, gaining control, discovering, accessing credentials, as well as lateral movement, collection, and so on. Without further ado...
+The attack that I am emulating uses at least 7 steps, which require execution, defense evasion, credential access, and numerous discovery techniques. This is the one and only scenario that I ran, which was designed to emulate the flow (minus exfiltration) of the attack based on the techniques provided by [Mitre ](https://attack.mitre.org/groups/G0033/). While the stakes are a lot different in this emulation process, there are a couple of prerequisites that may not necessarily be required in the actual attack (as the actual attack might be performed a lot differently in terms of Inital Access, gaining control, discovering, accessing credentials, as well as lateral movement, collection, and so on. Without further ado...
 
 
 ### Prerequisites
@@ -57,8 +57,20 @@ For the most part, this would be post-compromise-- once the victim is compromise
 ### Step 6: Discovery (System Network Connections)
 **1A** - Discovery (TA0007) + System Network Connections Discovery (T1049)
 
-The Poseidon Group will obtain information, as well as save it, given the network interfaces and addresses for the victim. Overall, 
+The Poseidon Group will obtain information, as well as save it, given the network interfaces and addresses for the victim. Overall, while it didn't explicitly show that it ran during the attack operation using Caldera, it provided no initial output. It ran, from my knowledge, in two separate instances-- the first one (shown below as an image) initiating and establishing a connection, while a second one (after the below image) essentially 'cleans up' the fact that it was there. (In other words, it cleans up its tracks.)
+
+![image](https://user-images.githubusercontent.com/54783242/162596546-689d07f6-bade-463f-87d8-907175d3016a.png)
+
+![image](https://user-images.githubusercontent.com/54783242/162596573-2553396c-0bce-4c7b-a11f-02b0da213435.png)
+
 
 ### Step 7: Discovery (System Service Discovery) 
 **1A** - Discovery (TA0007) + System Service Discovery (T1007)
 
+Lastly, albeit likely out of order, will involve a compromised victim having their running services discovered by the Poseidon Group-- much like the possibility of process hijacking and migration (to decrease the volume/noise caused by the attack), this can also happen with the services in the system. The command was ran in Caldera during the operation by using the following command: 
+
+```
+tasklist.exe && sc query && sc query state= all
+```
+
+This provided us with a litany of information, such as the image names, the Process ID (PID), the Session Name, and the Session #, among other things. Also, the query provides other information in a separate response with Service Name, and Display Name. This shows, in addition, the TYPE, whether the STATE is running or stopped, the Win32_EXIT_CODE (if it is stopped), CHECKPOINT, and WAIT_HINT-- it provides a lot of information whether or not it is being ran by an attacker. 
